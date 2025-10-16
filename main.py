@@ -104,8 +104,8 @@ async def generate_alt_text(
         # Load image using PIL
         image = Image.open(io.BytesIO(image_bytes))
         
-        # Initialize the Gemini model
-        model = genai.GenerativeModel('gemini-pro-vision')
+        # Initialize the Gemini model (using gemini-2.5-flash for vision tasks)
+        model = genai.GenerativeModel('gemini-2.5-flash')
         
         # Construct the prompt for generating alt text
         prompt = f"""You are an expert in web accessibility and image description. 

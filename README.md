@@ -7,7 +7,7 @@ A secure, internal-facing API that generates multilingual alternative text (alt 
 - 🔒 **Secure endpoint with API Key authentication** - Protected by custom header-based authentication
 - 🌍 **Support for multiple languages** - Generate alt text in any language supported by Gemini
 - ⚙️ **Configurable limits for image type and size** - Control accepted formats and maximum file sizes
-- 🤖 **Powered by Google's Gemini Vision model** - State-of-the-art AI for image understanding
+- 🤖 **Powered by Google's Gemini 2.5 Flash model** - State-of-the-art AI for image understanding
 - ⚡ **Fast and lightweight** - Built with FastAPI for high performance
 - ♿ **Accessibility-focused** - Generates concise, descriptive alt text following best practices
 
@@ -42,6 +42,16 @@ pip install -r requirements.txt
 
 ## Configuration
 
+### Generate API Secret Key
+
+Before configuring your environment, you can generate a secure API secret key using the included script:
+
+```bash
+python generate_secret.py
+```
+
+This will output three different secure key options. Choose one and use it for your `INTERNAL_API_SECRET_KEY`.
+
 ### Environment Variables
 
 This API requires a `.env` file to store sensitive configuration. Follow these steps:
@@ -59,7 +69,11 @@ This API requires a `.env` file to store sensitive configuration. Follow these s
    
    - **`INTERNAL_API_SECRET_KEY`**: A strong secret key for securing your API
      - Generate a secure random string (recommended: 32+ characters)
-     - Example generation (Python):
+     - **Easy method:** Run the included generator script:
+       ```bash
+       python generate_secret.py
+       ```
+     - **Manual method:** Use Python directly:
        ```python
        import secrets
        print(secrets.token_urlsafe(32))
@@ -279,6 +293,13 @@ MAX_IMAGE_SIZE_MB = 5
 ### "Invalid API key. Access forbidden."
 - Verify that the `X-API-KEY` header matches `INTERNAL_API_SECRET_KEY` in your `.env` file
 - Check for extra spaces or special characters in your secret key
+
+### "Model not found" or "404 error"
+- Run the model listing script to check available models:
+  ```bash
+  python list_models.py
+  ```
+- Update `main.py` line 108 with the recommended model from the script output
 
 ### "Failed to generate alt text"
 - Verify your Gemini API key is valid and active
