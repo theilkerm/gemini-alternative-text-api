@@ -16,7 +16,7 @@ A secure, internal-facing API that generates multilingual alternative text (alt 
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone (https://github.com/theilkerm/gemini-alternative-text-api)
 cd gemini-alternative-text-api
 ```
 
